@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#1a1238">
-    <title>Tembak Cahaya - Laser Tag di Browser</title>
-    <style>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1238">
+<title>Tembak Cahaya - Laser Tag di Browser</title>
+<style>
 :root{--ink:#1a1238;--ink2:#2a2058;--red:#ff4d6d;--blue:#38bdf8;--paper:#f5f3ff;--mute:#a9a3d6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden}
@@ -73,109 +73,78 @@ small{color:var(--mute);display:block;margin-top:.5rem;line-height:1.4}
 .sk input{width:90%;font-size:.8rem;padding:8px}
 #gun .sk{height:110px;margin:0}
 #m3d{width:auto;margin-right:8px}
+#wbox{background:none;padding:0;text-shadow:0 2px 6px #000}
+#amm{font-size:1.7rem;line-height:1}
+#top,#bot{position:relative;z-index:1}
+#gw{position:fixed;right:10vw;bottom:-3vh;width:min(84vw,400px);z-index:0;pointer-events:none}
+#gw.flip{transform:scaleX(-1) rotate(-8deg);transform-origin:100% 100%}
+#gw.s3{right:4vw}
+#gw.s3 #mf{display:none}
+#gun{animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:translate(-6px,5px) rotate(.6deg)}}
+#gun .sk{height:min(62vw,300px);background:none}
+#gw.rl #gun{animation:rl var(--rd,1s) ease-in-out}
+@keyframes rl{25%,75%{transform:translateY(45%) rotate(-14deg)}}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 55%,#0009 100%)}
+#cross.hit{border-color:#ff3355;transform:translate(-50%,-50%) scale(1.18)}
+@media(prefers-reduced-motion:reduce){#gun{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#gun.kick{animation:none}}
 </style>
-  </head>
-  <body>
-    <video id="v" playsinline muted autoplay>
-    </video>
-    <canvas id="c" width="32" height="32">
-    </canvas>
-    <svg width="0" height="0" style="position:absolute">
-      <defs>
-        <linearGradient id="m" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#9aa2b3"/>
-          <stop offset=".45" stop-color="#4a505e"/>
-          <stop offset="1" stop-color="#1b1e25"/>
-        </linearGradient>
-        <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#454a56"/>
-          <stop offset="1" stop-color="#14161b"/>
-        </linearGradient>
-        <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#b3733f"/>
-          <stop offset="1" stop-color="#55300f"/>
-        </linearGradient>
-      </defs>
-    </svg>
-    <section id="lobby">
-      <main>
-        <h1>Tembak <span>Cahaya</span>
-        <br>di <em>browser</em>
-      </h1>
-      <p class="sub">Laser tag dunia nyata lewat kamera HP. Tanpa instal, jalan di HP apa saja lewat browser.</p>
-      <label for="name">Nama kamu</label>
-      <input id="name" maxlength="12" placeholder="Contoh: Rizal" autocomplete="off">
-      <label>Tim</label>
-      <div class="row">
-        <button class="team r on" data-t="r">Merah</button>
-        <button class="team b" data-t="b">Biru</button>
-      </div>
-      <label>Pilih senjata (geser ke samping)</label>
-      <div id="wps">
-      </div>
-      <label>
-        <input type="checkbox" id="m3d">Tampilkan model 3D di dalam game (lebih berat)</label>
-        <label for="mode">Cara mendeteksi lawan</label>
-        <select id="mode">
-          <option value="warna">Warna (semua HP): bidik kaos atau benda tim lawan</option>
-          <option value="cahaya">Cahaya (Android Chrome): bidik senter lawan</option>
-        </select>
-        <small>Mode Warna: pakai kaos atau pita warna tim kamu. Mode Cahaya: senter HP menyala otomatis, mainkan di tempat redup.</small>
-        <button class="main" id="host">Buat room baru</button>
-        <label for="code">atau masukkan kode room</label>
-        <input id="code" inputmode="numeric" maxlength="4" placeholder="4 angka">
-        <button class="main alt" id="join">Gabung room</button>
-        <div id="msg">
-        </div>
-      </main>
-    </section>
-    <div id="hud" hidden>
-      <div id="top">
-        <div id="room">Room <b id="rc">
-        </b>
-      </div>
-      <ul id="sb">
-      </ul>
-    </div>
-    <div id="cross">
-    </div>
-    <div id="toast">
-    </div>
-    <div id="bot">
-      <div id="hp">
-        <div id="hpf">
-        </div>
-      </div>
-      <div id="wrow">
-        <div id="wbox">
-          <div id="gw">
-            <div id="gun">
-            </div>
-            <i id="mf">
-            </i>
-          </div>
-          <div id="wn">
-          </div>
-          <div id="amm">
-          </div>
-        </div>
-        <div id="btns">
-          <button class="sm" id="sw">Ganti</button>
-          <button class="sm" id="rl">Isi ulang</button>
-        </div>
-        <button id="fire">TEMBAK</button>
-      </div>
-    </div>
-  </div>
-  <div id="flash">
-  </div>
-  <div id="dead" hidden>Kamu kena! Hidup lagi dalam 5 detik.</div>
-  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script>
+</head>
+<body>
+<video id="v" playsinline muted autoplay></video>
+<canvas id="c" width="32" height="32"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa2b3"/><stop offset=".45" stop-color="#4a505e"/><stop offset="1" stop-color="#1b1e25"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#454a56"/><stop offset="1" stop-color="#14161b"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3733f"/><stop offset="1" stop-color="#55300f"/></linearGradient>
+</defs></svg>
+
+<div id="vig"></div>
+<section id="lobby">
+<main>
+<h1>Tembak <span>Cahaya</span><br>di <em>browser</em></h1>
+<p class="sub">Laser tag dunia nyata lewat kamera HP. Tanpa instal, jalan di HP apa saja lewat browser.</p>
+<label for="name">Nama kamu</label>
+<input id="name" maxlength="12" placeholder="Contoh: Rizal" autocomplete="off">
+<label for="gm">Mode permainan (dipilih pembuat room)</label>
+<select id="gm"><option value="duel">Duel: semua lawan semua, sampai 4 pemain</option><option value="tim">Tim: Merah lawan Biru</option></select>
+<label>Tim (hanya dipakai di mode Tim)</label>
+<div class="row"><button class="team r on" data-t="r">Merah</button><button class="team b" data-t="b">Biru</button></div>
+<label>Pilih senjata (geser ke samping)</label>
+<div id="wps"></div>
+<label><input type="checkbox" id="m3d" checked>Tampilkan model 3D di dalam game (lebih berat)</label>
+<label for="mode">Cara mendeteksi lawan</label>
+<select id="mode">
+<option value="orang">Kamera pintar (semua HP): bidik orang lawan</option>
+<option value="cahaya">Cahaya (Android Chrome): bidik senter lawan</option>
+</select>
+<small>Kamera pintar mengenali orang di lingkaran bidik, jadi tidak perlu kaos atau senter khusus. AI-nya diunduh sekali (beberapa MB), lalu tersimpan di browser. Mode Cahaya: senter menyala otomatis, mainkan di tempat redup.</small>
+<button class="main" id="host">Buat room baru</button>
+<label for="code">atau masukkan kode room</label>
+<input id="code" inputmode="numeric" maxlength="4" placeholder="4 angka">
+<button class="main alt" id="join">Gabung room</button>
+<div id="msg"></div>
+</main>
+</section>
+
+<div id="hud" hidden>
+<div id="top"><div id="room">Room <b id="rc"></b></div><ul id="sb"></ul></div>
+<div id="cross"></div>
+<div id="toast"></div>
+<div id="bot"><div id="hp"><div id="hpf"></div></div>
+<div id="wrow"><div id="wbox"><div id="gw"><div id="gun"></div><i id="mf"></i></div><div id="wn"></div><div id="amm"></div></div>
+<div id="btns"><button class="sm" id="sw">Ganti</button><button class="sm" id="rl">Isi ulang</button></div>
+<button id="fire">TEMBAK</button></div></div>
+</div>
+<div id="flash"></div>
+<div id="dead" hidden>Kamu kena! Hidup lagi dalam 5 detik.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let peer,conns=[],hostConn=null,isHost=false,players={},me={id:'',team:'r',name:'',alive:true},mode='warna',roomCode='',track=null,lastShot=0,ac;
+let peer,conns=[],hostConn=null,isHost=false,players={},me={id:'',team:'r',name:'',alive:true},mode='orang',gm='duel',roomCode='',track=null,lastShot=0,ac;
 const WIN=10,RESPAWN=5000;
 const WP=[
 {id:'pistol',n:'Pistol P9',t:'Seimbang dan siap kapan saja',d:25,cd:380,mag:12,rl:1400,z:1,f:900},
@@ -191,6 +160,7 @@ const SKW=[
 {n:'Sniper Detail',t:'Senapan runduk, zoom 2x, satu tembakan tumbang',uid:'ef4c1c81e1fe4c0998e359025082f2ab',d:100,cd:1700,mag:5,rl:3400,z:.5,zoom:2,f:230},
 {n:'Sci-Fi Weapon',t:'Senjata energi, rentetan menengah',uid:'861a20e07d8d46208c9e5fa244c254d2',d:28,cd:200,mag:24,rl:2000,z:1.1,auto:1,f:700},
 {n:'SS2 Pindad',t:'Senapan serbu akurat, tenaga sedang',uid:'ef0fc786294046c49823e93800fb62b7',d:26,cd:180,mag:30,rl:2500,z:.9,auto:1,f:820},
+{n:'M4 FPS',t:'M4 sudut pandang orang pertama, animasi tembak dan isi ulang',uid:'662fc74dda2646cfb48fc610705768ef',fps:1,d:22,cd:130,mag:30,rl:2300,z:1,auto:1,f:850},
 {n:'Nanite Assault',t:'Senapan serbu super cepat, magasin besar',uid:'74952e495dde4942a51fa6e2569cae03',d:18,cd:110,mag:40,rl:2200,z:1.2,auto:1,f:1000}
 ];
 SKW.forEach((o,i)=>WP.push(Object.assign({id:'sk'+i,sk:'s'+i},o)));
@@ -205,9 +175,13 @@ async function startCam(){
   mode=$('mode').value;
   const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:640},height:{ideal:480}},audio:false});
   $('v').srcObject=s;track=s.getVideoTracks()[0];
+  if(mode==='orang'){
+    say('Memuat AI deteksi orang (sekali saja, beberapa MB)...');
+    try{await loadAI()}catch(e){ai=null;mode='cahaya';toast('AI gagal dimuat, pindah ke mode Cahaya')}
+  }
   if(mode==='cahaya'){
     try{await track.applyConstraints({advanced:[{torch:true}]})}
-    catch(e){mode='warna';toast('Senter tidak didukung, pindah ke mode Warna')}
+    catch(e){toast('Senter tidak didukung di HP ini')}
   }
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   $('v').onloadedmetadata=sizeCross;addEventListener('resize',sizeCross);
@@ -220,13 +194,13 @@ function sizeCross(){
   v.style.transform='scale('+zm+')';
 }
 
-function enter(){$('lobby').hidden=true;$('hud').hidden=false;$('rc').textContent=roomCode;setHud()}
+function enter(){$('lobby').hidden=true;$('hud').hidden=false;$('rc').textContent=roomCode+(gm==='duel'?' (Duel)':' (Tim)');setHud()}
 function reqName(){me.name=($('name').value.trim()||'Pemain').slice(0,12)}
 
 $('host').onclick=async()=>{
   reqName();say('Menyalakan kamera...');
   try{await startCam()}catch(e){return say('Kamera tidak bisa dipakai. Izinkan akses kamera lalu coba lagi.')}
-  isHost=true;me.id='host';openRoom();
+  isHost=true;me.id='host';gm=$('gm').value;openRoom();
 };
 function openRoom(){
   roomCode=String(Math.floor(1000+Math.random()*9000));
@@ -261,23 +235,24 @@ $('join').onclick=async()=>{
 
 // ---- host: aturan game ----
 function all(m){conns.forEach(c=>c.open&&c.send(m));handle(m)}
-function bcast(){all({t:'state',p:players})}
+function bcast(){all({t:'state',p:players,m:gm})}
 function hostMsg(c,d){
   if(d.t==='join'){
+    if(Object.keys(players).length>=4){c.send({t:'full'});setTimeout(()=>c.close(),400);return}
     players[c.peer]={id:c.peer,name:String(d.name).slice(0,12),team:d.team==='b'?'b':'r',hp:100,score:0,alive:true};
     c.send({t:'you',id:c.peer});bcast();
   }else if(d.t==='shot')shot(c.peer,(WP.find(x=>x.id===d.w)||WP[0]).d);
 }
 function shot(id,dmg){
   const s=players[id];if(!s||!s.alive)return;
-  const en=Object.values(players).filter(p=>p.team!==s.team&&p.alive);
+  const en=Object.values(players).filter(p=>p.id!==id&&p.alive&&(gm==='duel'||p.team!==s.team));
   if(!en.length)return;
   const v=en[Math.floor(Math.random()*en.length)];
   v.hp-=dmg;
   if(v.hp<=0){
     v.hp=0;v.alive=false;s.score++;
     setTimeout(()=>{if(players[v.id]){v.hp=100;v.alive=true;bcast()}},RESPAWN);
-    if(s.score>=WIN){
+    if(s.score>=(gm==='duel'?5:WIN)){
       all({t:'win',n:s.name});
       setTimeout(()=>{Object.values(players).forEach(p=>{p.score=0;p.hp=100;p.alive=true});bcast()},8000);
     }
@@ -288,11 +263,12 @@ function shot(id,dmg){
 // ---- semua pemain: terima pesan ----
 function handle(m){
   if(m.t==='you')me.id=m.id;
-  else if(m.t==='state'){players=m.p;if(!$('lobby').hidden&&me.id)enter();render()}
+  else if(m.t==='state'){players=m.p;gm=m.m||gm;if(!$('lobby').hidden&&me.id)enter();render()}
   else if(m.t==='ev'){
     if(m.v===me.id){$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');navigator.vibrate&&navigator.vibrate(m.dead?[200,80,200]:150);beep(160,.35,'sawtooth')}
-    if(m.by===me.id)toast(m.dead?'LAWAN TUMBANG!':'KENA!');
+    if(m.by===me.id){toast(m.dead?'LAWAN TUMBANG!':'KENA!');const c=$('cross');c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),160)}
   }
+  else if(m.t==='full')say('Room penuh (maksimal 4 pemain).');
   else if(m.t==='win'){toast(m.n+' menang!');beep(660,.8,'triangle')}
 }
 function render(){
@@ -301,31 +277,44 @@ function render(){
   $('hpf').style.background=p.hp>60?'#4ade80':p.hp>30?'#facc15':'#f87171';
   $('dead').hidden=p.alive;
   $('sb').innerHTML=Object.values(players).sort((a,b)=>b.score-a.score)
-    .map(q=>`<li class="${q.team}${q.alive?'':' off'}"><span>${esc(q.name)}</span><b>${q.score}</b></li>`).join('');
+    .map(q=>`<li class="${gm==='tim'?q.team:''}${q.alive?'':' off'}"><span>${esc(q.name)}</span><b>${q.score}</b></li>`).join('');
 }
 
 // ---- tembak & deteksi ----
-function detect(){
+let ai=null,aiBusy=false;
+function loadAI(){
+  const add=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  return ai||(ai=(async()=>{
+    await add('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+    await add('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');
+    return await cocoSsd.load({base:'lite_mobilenet_v2'});
+  })());
+}
+async function detect(){
   const v=$('v');if(!v.videoWidth)return false;
   const s=Math.min(v.videoWidth,v.videoHeight)*.18*W().z;
+  if(mode==='orang'){
+    aiBusy=true;
+    try{
+      const r=await (await loadAI()).detect(v,6,.3),x=v.videoWidth/2,y=v.videoHeight/2,h=s/2;
+      return r.some(o=>o.class==='person'&&x>=o.bbox[0]-h&&x<=o.bbox[0]+o.bbox[2]+h&&y>=o.bbox[1]-h&&y<=o.bbox[1]+o.bbox[3]+h);
+    }finally{aiBusy=false}
+  }
   cx.drawImage(v,(v.videoWidth-s)/2,(v.videoHeight-s)/2,s,s,0,0,32,32);
   const d=cx.getImageData(0,0,32,32).data;let n=0;
-  for(let i=0;i<d.length;i+=4){
-    const r=d[i],g=d[i+1],b=d[i+2];
-    if(mode==='cahaya'){if(.3*r+.59*g+.11*b>240)n++}
-    else if(me.team==='r'){if(b>110&&b>r*1.5&&b>g*1.15)n++}
-    else{if(r>130&&r>g*1.8&&r>b*1.8)n++}
-  }
-  return mode==='cahaya'?n>=4:n>=200;
+  for(let i=0;i<d.length;i+=4){if(.3*d[i]+.59*d[i+1]+.11*d[i+2]>240)n++}
+  return n>=4;
 }
 function fire(){
   const w=W(),t=Date.now();
-  if(t-lastShot<w.cd||!me.alive||reloading)return;
+  if(t-lastShot<w.cd||!me.alive||reloading||aiBusy)return;
   if(ammo[w.id]<=0)return reload();
   lastShot=t;ammo[w.id]--;kick();showAmmo();
   beep(w.f,.15);navigator.vibrate&&navigator.vibrate(w.d>=50?90:35);
-  if(detect())isHost?shot('host',w.d):hostConn&&hostConn.send({t:'shot',w:w.id});
-  else toast('Meleset');
+  detect().then(h=>{
+    if(h)isHost?shot('host',w.d):hostConn&&hostConn.send({t:'shot',w:w.id});
+    else toast('Meleset');
+  }).catch(()=>toast('Deteksi gagal, coba lagi'));
   if(ammo[w.id]<=0)reload();
 }
 let ar;const stop=()=>{clearInterval(ar);ar=0};
@@ -355,16 +344,38 @@ async function resolveUid(w){
   }catch(e){}
   return w.uid;
 }
-async function mountSk(el,w){
+async function mountSk(el,w,hud){
   const u=await resolveUid(w);
   if(!u){
     el.innerHTML='<input placeholder="Tempel link lengkap model ini dari Sketchfab">';
     el.firstChild.onchange=e=>{const m=/[0-9a-f]{32}/.exec(e.target.value);if(m){w.uid=m[0];try{localStorage.setItem('sk'+w.sk,w.uid)}catch(x){}mountSk(el,w)}};
     return;
   }
+  if(hud&&w.fps)return mountApi(el,w,u);
   el.innerHTML=`<iframe title="${esc(w.n)}" allow="autoplay;fullscreen;xr-spatial-tracking" src="https://sketchfab.com/models/${u}/embed?autostart=1&autospin=0.4&ui_controls=0&ui_stop=0&ui_hint=0&transparent=1"></iframe>`;
   const h=el.closest('.wp');if(h)h.querySelector('h3').textContent=w.n;
   if(W()===w)$('wn').textContent=w.n;
+}
+let vapi=null,vanim={},vt;
+const loadViewer=()=>window.Sketchfab?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+async function mountApi(el,w,u){
+  try{await loadViewer()}catch(e){el.textContent='Viewer 3D gagal dimuat';return}
+  el.innerHTML='';const fr=document.createElement('iframe');fr.allow='autoplay;fullscreen;xr-spatial-tracking';el.appendChild(fr);
+  new Sketchfab(fr).init(u,{autostart:1,preload:1,transparent:1,ui_controls:0,ui_infos:0,ui_stop:0,ui_hint:0,ui_watermark:0,ui_help:0,ui_settings:0,ui_inspector:0,ui_vr:0,ui_ar:0,ui_fullscreen:0,ui_annotations:0,
+    success(api){api.start();api.addEventListener('viewerready',()=>{
+      api.getAnimations((er,a)=>{
+        if(er||!a||W()!==w)return;
+        const find=r=>a.find(x=>r.test(String(x[1]).toLowerCase()));
+        [['idle',/idle/],['fire',/fire|shoot|shot/],['reload',/reload/]].forEach(([k,r])=>{const x=find(r);if(x)vanim[k]=[x[0],x[2]||1]});
+        vapi=api;playAnim('idle');
+      });
+    })},
+    error(){el.textContent='Model 3D gagal dimuat'}});
+}
+function playAnim(k){
+  if(!vapi||!vanim[k])return;const [u,d]=vanim[k];
+  vapi.setCurrentAnimationByUID(u,()=>{vapi.seekTo(0);vapi.play()});
+  clearTimeout(vt);if(k!=='idle'&&vanim.idle)vt=setTimeout(()=>playAnim('idle'),d*1000+60);
 }
 const bars=w=>[['Daya',w.d/100],['Kecepatan',1-(w.cd-100)/1800],['Magasin',w.mag/30],['Akurasi',Math.min(1,.5/w.z)]]
   .map(([a,b])=>`<div class="st"><span>${a}</span><div class="bar"><i style="width:${Math.max(6,Math.round(b*100))}%"></i></div></div>`).join('')
@@ -376,14 +387,17 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.uno
 document.querySelectorAll('#wps .sk').forEach(e=>io.observe(e));
 function showAmmo(){$('amm').textContent=ammo[W().id]+' / '+W().mag}
 function setHud(){
-  const w=W();$('wn').textContent=w.n;showAmmo();sizeCross();
-  if(w.sk){$('gun').innerHTML='<div class="sk" id="skh">Model 3D mati (centang di lobi)</div>';if($('m3d').checked){$('skh').textContent='Memuat model 3D...';mountSk($('skh'),w)}}
+  const w=W();vapi=null;vanim={};$('wn').textContent=w.n;showAmmo();sizeCross();
+  $('gw').classList.toggle('flip',!w.sk);$('gw').classList.toggle('s3',!!w.sk);
+  if(w.sk){$('gun').innerHTML='<div class="sk" id="skh">Model 3D mati (centang di lobi)</div>';if($('m3d').checked){$('skh').textContent='Memuat model 3D...';mountSk($('skh'),w,true)}}
   else $('gun').innerHTML=GUN[w.id];
 }
-function kick(){const g=$('gun'),m=$('mf');g.classList.remove('kick');m.classList.remove('go');void g.offsetWidth;g.classList.add('kick');m.classList.add('go')}
+function kick(){const g=$('gun'),m=$('mf');g.classList.remove('kick');m.classList.remove('go');void g.offsetWidth;g.classList.add('kick');m.classList.add('go');g.onanimationend=()=>g.classList.remove('kick');if(W().fps)playAnim('fire')}
 function reload(){
   const w=W();if(reloading||ammo[w.id]===w.mag)return;
-  reloading=true;$('amm').textContent='Isi ulang...';beep(300,.1,'triangle');
+  reloading=true;$('amm').textContent='Isi ulang...';
+  if(w.fps)playAnim('reload');else{$('gw').style.setProperty('--rd',w.rl+'ms');$('gw').classList.add('rl');setTimeout(()=>$('gw').classList.remove('rl'),w.rl)}
+  beep(300,.1,'triangle');
   setTimeout(()=>{ammo[w.id]=w.mag;reloading=false;showAmmo();beep(420,.08,'triangle')},w.rl);
 }
 $('rl').onclick=reload;
